@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM Campus Helper</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply the Inter font to all elements */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Custom styles for the app's background and text colors */
+        .app-container {
+            min-height: 100vh;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Dark mode styles */
+        .dark .app-container {
+            background-color: #1f2937;
+            color: #f3f4f6;
+        }
+
+        /* Style for the 'Tech Block', 'Hostel', 'Canteen' cards */
+        .interactive-card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="app-container">
+
+    <!-- Konami Code Easter Egg Message -->
+    <div id="easter-egg-msg" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-yellow-300 text-yellow-900 px-8 py-4 rounded-lg shadow-xl hidden text-center z-50">
+        <p class="font-bold text-lg md:text-2xl">You found the secret message!</p>
+        <p class="text-sm md:text-base">"Learning is a journey, not a destination."</p>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="max-w-4xl mx-auto p-4 md:p-8">
+
+        <!-- Navigation Header -->
+        <header class="flex flex-col md:flex-row items-center justify-between py-6 border-b-2 border-gray-200 dark:border-gray-700 mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-600 dark:text-blue-400 mb-4 md:mb-0">SRM Campus Helper</h1>
+            <nav class="flex flex-wrap items-center space-x-4 md:space-x-6">
+                <a href="#canteens" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Canteens</a>
+                <a href="#libraries" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Libraries</a>
+                <a href="#clubs" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Clubs</a>
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                    <svg id="sun-icon" class="w-6 h-6 text-yellow-500 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM4.343 5.757a1 1 0 011.414-1.414l.707.707a1 1 0 01-1.414 1.414l-.707-.707zm12.728 12.728a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 011.414-1.414l.707.707zM16 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM3 10a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM14.343 14.243a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707zM5.757 4.343a1 1 0 011.414-1.414l.707.707a1 1 0 01-1.414 1.414l-.707-.707z"></path><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16z" clip-rule="evenodd"></path></svg>
+                    <svg id="moon-icon" class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.5a1 1 0 01-1.414 1.414A9.95 9.95 0 0110.5 13.5a9.95 9.95 0 01-5.379-1.442 1 1 0 01-1.414-1.414A11.956 11.956 0 0010.5 15a11.956 11.956 0 006.793-2.029z"></path><path d="M9.5 4a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"></path></svg>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Countdown Timer Section -->
+        <section id="countdown" class="bg-blue-100 dark:bg-blue-800 p-6 rounded-lg mb-8 shadow-md">
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-blue-800 dark:text-blue-200">Event Countdown: GFG Orientation</h2>
+            <div class="flex justify-center items-center space-x-4 md:space-x-8 text-center">
+                <div class="flex flex-col items-center">
+                    <span id="days" class="text-3xl md:text-5xl font-extrabold text-blue-600 dark:text-blue-400">00</span>
+                    <span class="text-sm md:text-base text-gray-600 dark:text-gray-300">Days</span>
+                </div>
+                <div class="text-3xl md:text-5xl text-blue-600 dark:text-blue-400">:</div>
+                <div class="flex flex-col items-center">
+                    <span id="hours" class="text-3xl md:text-5xl font-extrabold text-blue-600 dark:text-blue-400">00</span>
+                    <span class="text-sm md:text-base text-gray-600 dark:text-gray-300">Hours</span>
+                </div>
+                <div class="text-3xl md:text-5xl text-blue-600 dark:text-blue-400">:</div>
+                <div class="flex flex-col items-center">
+                    <span id="minutes" class="text-3xl md:text-5xl font-extrabold text-blue-600 dark:text-blue-400">00</span>
+                    <span class="text-sm md:text-base text-gray-600 dark:text-gray-300">Minutes</span>
+                </div>
+                <div class="text-3xl md:text-5xl text-blue-600 dark:text-blue-400">:</div>
+                <div class="flex flex-col items-center">
+                    <span id="seconds" class="text-3xl md:text-5xl font-extrabold text-blue-600 dark:text-blue-400">00</span>
+                    <span class="text-sm md:text-base text-gray-600 dark:text-gray-300">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Canteens Section -->
+        <section id="canteens" class="mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-800 dark:text-gray-100">Canteens</h2>
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                    <thead>
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Food Item</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Price (INR)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">Samosa</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹10</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">Masala Dosa</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹40</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">Veg Noodles</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹60</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">Tea</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹15</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-50">Coffee</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">₹20</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Libraries Section -->
+        <section id="libraries" class="mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-800 dark:text-gray-100">Libraries</h2>
+            <div class="bg-gray-200 dark:bg-gray-700 p-6 rounded-lg text-gray-700 dark:text-gray-300">
+                <p>SRM Institute of Science and Technology has a state-of-the-art Central Library with a vast collection of books, journals, and digital resources. It is a hub for research and academic excellence, providing a quiet environment for students to study.</p>
+            </div>
+        </section>
+
+        <!-- Clubs Section -->
+        <section id="clubs" class="mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-gray-800 dark:text-gray-100">Clubs</h2>
+            <div class="bg-gray-200 dark:bg-gray-700 p-6 rounded-lg text-gray-700 dark:text-gray-300">
+                <p>SRM boasts a vibrant student life with numerous clubs covering a wide range of interests, including technical, cultural, and sports. Some of the prominent clubs include the GeeksforGeeks Student Chapter, Robotics Club, Photography Club, and the Music Club. Joining a club is a great way to meet like-minded people and develop new skills.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Guide Section (Clickable Cards) -->
+        <section id="interactive-guide" class="mb-8">
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-800 dark:text-gray-100">Interactive Guide</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tech Block Card -->
+                <div id="tech-block-card" class="interactive-card bg-white dark:bg-gray-800 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-md">
+                    <img src="https://placehold.co/100x100/A5B4FC/FFFFFF?text=Tech" alt="Tech Block icon" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Tech Block</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">The heart of academic learning. Home to various engineering departments and labs.</p>
+                </div>
+
+                <!-- Hostel Card -->
+                <div id="hostel-card" class="interactive-card bg-white dark:bg-gray-800 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-md">
+                    <img src="https://placehold.co/100x100/FDBA74/FFFFFF?text=Hostel" alt="Hostel icon" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-2 text-yellow-600 dark:text-yellow-400">Hostel</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Your home away from home. Provides accommodation and a supportive community.</p>
+                </div>
+
+                <!-- Canteen Card -->
+                <div id="canteen-card" class="interactive-card bg-white dark:bg-gray-800 rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-md">
+                    <img src="https://placehold.co/100x100/FCA5A5/FFFFFF?text=Canteen" alt="Canteen icon" class="w-16 h-16 mb-4 rounded-full">
+                    <h3 class="text-xl font-semibold mb-2 text-red-600 dark:text-red-400">Canteen</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">The go-to spot for food and relaxation. Offers a variety of delicious and affordable meals.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Modal for showing information when clicking a card -->
+        <div id="info-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 hidden flex items-center justify-center">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-lg w-full relative shadow-lg">
+                <button id="close-modal" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <h3 id="modal-title" class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100"></h3>
+                <p id="modal-content" class="text-gray-700 dark:text-gray-300"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript for all the functionality
+
+        // 1. Dark Mode Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference in local storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            htmlElement.classList.add(savedTheme);
+            if (savedTheme === 'dark') {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // 2. Countdown Timer
+        // Set the date for the event (e.g., GFG Orientation)
+        const countdownDate = new Date("Oct 27, 2025 10:00:00").getTime();
+
+        const countdownInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            // Calculate days, hours, minutes, and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            // If the countdown is finished, write some text
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").innerHTML = `<p class="text-center text-lg md:text-xl font-bold text-red-600 dark:text-red-400">The event has started! Welcome!</p>`;
+            }
+        }, 1000);
+
+        // 3. Interactive Cards and Modal
+        const techBlockCard = document.getElementById('tech-block-card');
+        const hostelCard = document.getElementById('hostel-card');
+        const canteenCard = document.getElementById('canteen-card');
+        const infoModal = document.getElementById('info-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        const cardData = {
+            'tech-block-card': {
+                title: 'Tech Block',
+                content: 'The Tech Block is a five-story building that houses the Computer Science, Information Technology, and Electronics and Communication Engineering departments. It is equipped with advanced labs, lecture halls, and faculty rooms.'
+            },
+            'hostel-card': {
+                title: 'Hostel',
+                content: 'SRM provides separate hostel facilities for male and female students with excellent amenities, including Wi-Fi, laundry, and dining halls. The hostels provide a safe and comfortable living environment.'
+            },
+            'canteen-card': {
+                title: 'Canteen',
+                content: 'The campus has multiple canteens and food courts that serve a wide variety of cuisines, from local Indian dishes to continental food. It is a popular spot for students to hang out and grab a quick bite.'
+            }
+        };
+
+        const showModal = (cardId) => {
+            modalTitle.textContent = cardData[cardId].title;
+            modalContent.textContent = cardData[cardId].content;
+            infoModal.classList.remove('hidden');
+        };
+
+        techBlockCard.addEventListener('click', () => showModal('tech-block-card'));
+        hostelCard.addEventListener('click', () => showModal('hostel-card'));
+        canteenCard.addEventListener('click', () => showModal('canteen-card'));
+
+        closeModalBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+
+        // Close modal when clicking outside of it
+        infoModal.addEventListener('click', (event) => {
+            if (event.target === infoModal) {
+                infoModal.classList.add('hidden');
+            }
+        });
+
+        // 4. Konami Code Easter Egg
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+        let konamiCodeIndex = 0;
+        const easterEggMsg = document.getElementById('easter-egg-msg');
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === konamiCode[konamiCodeIndex]) {
+                konamiCodeIndex++;
+                if (konamiCodeIndex === konamiCode.length) {
+                    easterEggMsg.classList.remove('hidden');
+                    konamiCodeIndex = 0; // Reset for next time
+                    setTimeout(() => {
+                        easterEggMsg.classList.add('hidden');
+                    }, 5000); // Hide message after 5 seconds
+                }
+            } else {
+                konamiCodeIndex = 0; // Reset if the sequence is broken
+            }
+        });
+    </script>
+</body>
+</html>

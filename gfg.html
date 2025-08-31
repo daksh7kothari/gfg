@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM Campus Guide - GFG Orientation</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="shortcut icon" href="stock/GeeksForGeeks_logo.png" type="image/x-icon">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="stock/GeeksForGeeks_logo.png" alt="Logo">
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#canteen">Menu</a>
+      <a href="#guide">Guide</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" class="theme-btn">
+        <i id="sun-icon" class="fas fa-sun hidden"></i>
+        <i id="moon-icon" class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Countdown Section -->
+  <section id="countdown">
+    <div class="main-header"><h2>Event Countdown: GFG Orientation</h2></div>
+    <div class="timer">
+      <div><span id="days">00</span><small>Days</small></div>
+      <div><span id="hours">00</span><small>Hours</small></div>
+      <div><span id="minutes">00</span><small>Minutes</small></div>
+      <div><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+    <p class="easter-egg-msg">
+      <noscript>Register Today for exclusive benefits</noscript>
+    </p>
+  </section>
+
+  <!-- canteen secton  -->
+   <section id="canteen">
+    <div class="main-header"><h2>Canteen Menu</h2></div>
+    <main class="container">
+        <div class="menu">
+            <h2 class="menu-group-heading">Starters</h2>
+            <div class="menu-group">
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/000/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Masala Dosa</span>
+                    <span class="menu-item-price">₹90</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/ccc/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Idly Sambhar</span>
+                    <span class="menu-item-price">₹50</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/000/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Coffee</span>
+                    <span class="menu-item-price">₹35</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="menu">
+            <h2 class="menu-group-heading">Main Course</h2>
+            <div class="menu-group">
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/ccc/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Meals South Indian</span>
+                    <span class="menu-item-price">₹120</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/000/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Meals North Indian</span>
+                    <span class="menu-item-price">₹150</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img
+                src="https://dummyimage.com/600x400/ccc/fff"
+                alt="Black Placeholder Image"
+                class="menu-item-img"
+                />
+                <div class="menu-item-text">
+                <h3 class="menu-item-heading">
+                    <span class="menu-item-name">Mini Mexican Mean</span>
+                    <span class="menu-item-price">₹200</span>
+                </h3>
+                <p class="menu-item-desc">
+                    Nunc efficitur felis vel mi efficitur, sed molestie sem
+                    scelerisque. Fusce orci risus, congue eu mauris nec, pretium
+                    tincidunt nulla.
+                </p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </main>
+   </section>
+   <section id="guide">
+  <div class="main-header"><h2>Guide</h2></div>
+  <div class="container">
+
+    <div class="container-block">
+      <h3>TECH BLOCK</h3>
+      <p>It has a strong focus on technical education and innovation...</p>
+      <button class="know-more" data-title="TECH BLOCK" data-content="It has a strong focus on technical education and innovation. The park's infrastructure includes state-of-the-art classrooms, well-maintained labs, and a spacious canteen, catering to the needs of students and providing a conducive environment for learning and development.">Know More</button>
+    </div>
+
+    <div class="container-block">
+      <h3>LIBRARY</h3>
+      <p>As one of the best established libraries according to International Standards...</p>
+      <button class="know-more" data-title="LIBRARY" data-content="As one of the best established libraries according to International Standards. The library is nearly three decades old. It is completely automated with RFID technology, centralized AC, CCTV Security systems and fire alarms.">Know More</button>
+    </div>
+
+    <div class="container-block">
+      <h3>HOSTEL</h3>
+      <p>Life on campus helps the students not only to study but also to socialize...</p>
+      <button class="know-more" data-title="HOSTEL" data-content="Life on campus helps the students not only to study but also to socialize with peers. Friendships formed on campus last a lifetime. SRM provides a comfortable and safe housing to all its students.">Know More</button>
+    </div>
+
+    <div class="container-block">
+      <h3>CANTEEN</h3>
+      <p>Across every hostel, an exclusive mess facility is made available...</p>
+      <button class="know-more" data-title="CANTEEN" data-content="Across every hostel, an exclusive mess facility is made available for breakfast, lunch, and dinner under a safe and hygienic environment.">Know More</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="info-modal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" id="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-body"></p>
+  </div>
+</div>
+
+   <section id="contact">
+    <div class="main-header"><h2>Contact</h2></div>
+    <div class="contact-parent">
+      <img src="stock/daksh.png">
+      <div>
+        <h1>Daksh Kothari</h1>
+        <h4>+91 7397 429620</h4>
+        <h1>dr7752@srmist.edu.in</h1>
+      </div>
+    </div>
+    <div class="contact-parent">
+      <img src="stock/GeeksForGeeks_logo.png">
+      <div>
+        <h1>Geek For Geeks</h1>
+        <h4>SRMIST</h4>
+        <h1>GFG@srmist.edu.in</h1>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Countdown
+    const countdownDate = new Date("Oct 27, 2025 10:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+      document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+    }, 1000);
+
+    // Theme toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const htmlElement = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      htmlElement.classList.add(savedTheme);
+      if (savedTheme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (htmlElement.classList.contains('dark')) {
+        htmlElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      } else {
+        htmlElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+    // 3. Interactive Cards and Modal
+        const techBlockCard = document.getElementById('tech-block-card');
+        const hostelCard = document.getElementById('hostel-card');
+        const canteenCard = document.getElementById('canteen-card');
+        const infoModal = document.getElementById('info-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        const cardData = {
+            'tech-block-card': {
+                title: 'Tech Block',
+                content: 'The Tech Block is a five-story building that houses the Computer Science, Information Technology, and Electronics and Communication Engineering departments. It is equipped with advanced labs, lecture halls, and faculty rooms.'
+            },
+            'hostel-card': {
+                title: 'Hostel',
+                content: 'SRM provides separate hostel facilities for male and female students with excellent amenities, including Wi-Fi, laundry, and dining halls. The hostels provide a safe and comfortable living environment.'
+            },
+            'canteen-card': {
+                title: 'Canteen',
+                content: 'The campus has multiple canteens and food courts that serve a wide variety of cuisines, from local Indian dishes to continental food. It is a popular spot for students to hang out and grab a quick bite.'
+            }
+        };
+
+        const showModal = (cardId) => {
+            modalTitle.textContent = cardData[cardId].title;
+            modalContent.textContent = cardData[cardId].content;
+            infoModal.classList.remove('hidden');
+        };
+
+        techBlockCard.addEventListener('click', () => showModal('tech-block-card'));
+        hostelCard.addEventListener('click', () => showModal('hostel-card'));
+        canteenCard.addEventListener('click', () => showModal('canteen-card'));
+
+        closeModalBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+
+    
+    
+    });
+    const modal = document.getElementById("info-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const closeModal = document.getElementById("close-modal");
+
+    document.querySelectorAll(".know-more").forEach(button => {
+      button.addEventListener("click", () => {
+        modalTitle.textContent = button.getAttribute("data-title");
+        modalBody.textContent = button.getAttribute("data-content");
+        modal.classList.remove("hidden");
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.add("hidden"));
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+
+  </script>
+</body>
+</html>
